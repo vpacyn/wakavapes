@@ -43,7 +43,7 @@ let listaProductos = [
         { nombre: "Cool Mint", disponible: true }
     ]},
 
-    { id: 5, categoria: 'vapes', activo: true, orden: 4, agotado: false, nombre: "Waka Burst 36K", modelo: "36000 Puffs", precio: 235, img: "img/vapes/waka_burst_36k.webp", sabores: [
+    { id: 5, categoria: 'vapes', activo: true, orden: 4, agotado: false, nombre: "Waka Burst 36K", modelo: "36000 Puffs", precio: 240, img: "img/vapes/waka_burst_36k.webp", sabores: [
         { nombre: "Blue Razz Ice", disponible: true },
         { nombre: "Watermelon Ice", disponible: true },
         { nombre: "Strawberry Banana", disponible: true },
