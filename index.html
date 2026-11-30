@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Mayorista Vapes, Envíos a todo México. Los mejores precios en vapes al mayoreo.">
+    <meta name="theme-color" content="#0a0a0b">
+    <meta name="color-scheme" content="dark">
     <title>Waka Vapes|Mayoristas Vapes </title>
     <!-- redeploy -->
 
@@ -15,8 +17,8 @@
 
     
     <!-- Favicon (Logo en la pestaña del navegador) -->
-    <link rel="icon" type="image/png" href="img/iconos/wakavapes_icono.webp">
-    <link rel="shortcut icon" type="image/png" href="img/iconos/wakavapes_icono.webp">
+    <link rel="icon" type="image/webp" href="img/iconos/wakavapes_icono.webp">
+    <link rel="shortcut icon" type="image/webp" href="img/iconos/wakavapes_icono.webp">
     <link rel="apple-touch-icon" href="img/iconos/wakavapes_icono.webp">
     
     <!-- Seguridad HTTPS -->
@@ -27,27 +29,30 @@
     <!-- Preconnect para conexiones tempranas a servidores externos -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com">
-    
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
     <!-- Preload recursos críticos para LCP -->
-    <link rel="preload" href="style.css?v=3" as="style">
     <link rel="preload" href="img/iconos/wakalogo.webp" as="image" type="image/webp">
+    <link rel="preload" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/Phosphor.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- CSS crítico inline para primer render (evita FOUC) -->
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
-        body{background:#1f1f1f;color:#f0f0f0;padding-top:90px;overflow-x:hidden;min-height:100vh}
-        .landing-container{min-height:calc(100vh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:20px}
-        .landing-logo{width:clamp(80px,18vw,140px);height:auto}
+        html{background:#0a0a0b}
+        body{background:#0a0a0b;color:#f5f5f7;padding-top:96px;overflow-x:hidden;min-height:100vh;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+        .landing-container{display:flex;flex-direction:column;align-items:center;padding:36px 16px 0}
+        .landing-logo{width:clamp(68px,14vw,96px);height:auto;border-radius:50%}
     </style>
-    
+
     <!-- Vinculación de Estilos -->
-    <link rel="stylesheet" href="style.css?v=3">
-    
-    <!-- Fuentes de Google con carga no bloqueante -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet"></noscript>
-    <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+    <link rel="stylesheet" href="style.css?v=4">
+
+    <!-- Fuentes de Google con carga no bloqueante (Inter para texto, Manrope para títulos) -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet"></noscript>
+    <!-- Iconos Phosphor: versión fija y solo el peso "regular" (el único que usa la página) -->
+    <link rel="preload" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css"></noscript>
 </head>
 <body>
 
@@ -225,7 +230,7 @@
          ========================================= -->
     <div id="modal-pedido" class="modal">
         <div class="modal-content">
-            <button class="cerrar-modal" onclick="cerrarModal()"><i class="ph ph-x"></i></button>
+            <button class="cerrar-modal" onclick="cerrarModal()" aria-label="Cerrar"><i class="ph ph-x"></i></button>
             <div class="modal-body">
                 <div class="producto-header">
                     <div class="producto-imagen-grande">
@@ -234,7 +239,7 @@
                     <div class="producto-info-base">
                         <h2 id="modal-titulo-producto">Nombre</h2>
                         <p id="modal-modelo-producto" class="modelo-texto">Modelo</p>
-                            <p id="modal-puffs-formateado" class="modelo-texto" style="font-size:0.98em;color:#bdbdbd;margin-top:-6px;"></p>
+                            <p id="modal-puffs-formateado" class="modelo-texto modelo-puffs"></p>
                         <div class="precio-container">
                              <div id="contenedor-precio-modal"></div>
                              <span class="stock-badge"><i class="ph ph-check-circle"></i> Disponible</span>
@@ -252,9 +257,9 @@
                         <div class="control-cantidad-wrapper">
                             <label>Cantidad</label>
                             <div class="control-cantidad">
-                                <button class="btn-cant" type="button" onclick="cambiarCantidad(-1)"><i class="ph ph-minus"></i></button>
+                                <button class="btn-cant" type="button" onclick="cambiarCantidad(-1)" aria-label="Disminuir cantidad"><i class="ph ph-minus"></i></button>
                                 <input type="text" inputmode="numeric" pattern="[0-9]*" id="cantidad-seleccionada" value="1" onfocus="this.select()" oninput="limpiarYValidarCantidad()" onblur="validarCantidadModal()" placeholder="1" autocomplete="off">
-                                <button class="btn-cant" type="button" onclick="cambiarCantidad(1)"><i class="ph ph-plus"></i></button>
+                                <button class="btn-cant" type="button" onclick="cambiarCantidad(1)" aria-label="Aumentar cantidad"><i class="ph ph-plus"></i></button>
                             </div>
                         </div>
                         <div class="metodo-pago-wrapper">
@@ -273,12 +278,12 @@
                             <span>Total Estimado:</span>
                             <span id="total-precio">$0</span>
                         </div>
-                        <div style="display:flex; gap:8px; flex-direction:column;">
+                        <div class="acciones-modal">
                             <button id="btn-agregar-carrito-modal" class="boton-pedir" onclick="handleCarritoToggle();" title="Agregar al carrito">
                                 <i class="ph ph-shopping-cart"></i> Agregar al carrito
                             </button>
                             <button id="btn-whatsapp-modal" class="boton-whatsapp-modal" onclick="enviarWhatsapp();">
-                                <i class="ph ph-whatsapp-logo" style="margin-right:8px;"></i><span>Comprar ya</span>
+                                <i class="ph ph-whatsapp-logo"></i><span>Comprar ya</span>
                             </button>
                         </div>
                     </div>
@@ -288,8 +293,8 @@
                     <div class="header-recomendados">
                         <h3>También te podría interesar</h3>
                         <div class="controles-scroll">
-                            <button onclick="scrollRecomendados(-1)"><i class="ph ph-caret-left"></i></button>
-                            <button onclick="scrollRecomendados(1)"><i class="ph ph-caret-right"></i></button>
+                            <button onclick="scrollRecomendados(-1)" aria-label="Anterior"><i class="ph ph-caret-left"></i></button>
+                            <button onclick="scrollRecomendados(1)" aria-label="Siguiente"><i class="ph ph-caret-right"></i></button>
                         </div>
                     </div>
                     <div class="grid-recomendados-wrapper">
@@ -326,7 +331,7 @@
             <div class="floating-total">Total: <span id="floating-total">$0</span></div>
             <div class="floating-actions">
                 <button id="btn-hacer-pedido" class="btn-primary" onclick="sendWholeOrderWhatsApp()">
-                    <i class="ph ph-whatsapp-logo" style="margin-right:6px; font-size:1.1rem;"></i>
+                    <i class="ph ph-whatsapp-logo"></i>
                     Pedir Ahora
                 </button>
             </div>
@@ -338,13 +343,13 @@
 
     <!-- Prompt de correo para factura -->
     <div id="email-prompt" class="custom-alert-overlay" style="display:none; z-index:9999;">
-        <div class="custom-alert-box" style="max-width: 380px;">
+        <div class="custom-alert-box alert-box-email">
             <div class="alert-icon"><i class="ph ph-envelope-simple"></i></div>
             <h3>Correo para factura</h3>
             <p>Escribe el correo del cliente. Se enviará la factura y copia a la tienda antes de abrir WhatsApp.</p>
-            <input type="email" id="email-prompt-input" placeholder="ejemplo@(gmail, outlook, hotmail).com" autocomplete="email" class="input-modal-texto" style="margin:12px 0;">
-            <div style="display:flex; gap:10px; width:100%;">
-                <button class="btn-alert" style="background:#444;" onclick="cerrarPromptCorreo()">Cancelar</button>
+            <input type="email" id="email-prompt-input" placeholder="ejemplo@(gmail, outlook, hotmail).com" autocomplete="email" class="input-modal-texto">
+            <div class="alert-acciones">
+                <button class="btn-alert btn-alert-secundario" onclick="cerrarPromptCorreo()">Cancelar</button>
                 <button class="btn-alert" onclick="confirmarPromptCorreo()">Continuar</button>
             </div>
         </div>
