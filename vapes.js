@@ -1039,10 +1039,11 @@ let listaProductos = [
         
     ]},
 
-    { id: 90, categoria: 'vapes', activo: true, orden: 83, agotado: false, nombre: "Upends 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/upends_50k.jpeg", sabores: [
+    { id: 90, categoria: 'vapes', activo: true, orden: 83, agotado: false, nombre: "Upends 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/Upends_50k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
         
     ]},
+
 ]
 
 
