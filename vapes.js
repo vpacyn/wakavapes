@@ -1004,12 +1004,12 @@ let listaProductos = [
         
     ]},
 
-    { id: 83, categoria: 'vapes', activo: true, orden: 76, agotado: false, nombre: "Funda iPhone 30k", modelo: "30000 Puffs", precio: 30, img: "img/vapes/funda_iphone_30k.jpeg", sabores: [
+    { id: 83, categoria: 'vapes', activo: true, orden: 76, agotado: false, nombre: "Funda iPhone 30k", modelo: "30000 Puffs", precio: 30, img: "img/vapes/funda_30k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
         
     ]},
 
-    { id: 84, categoria: 'vapes', activo: true, orden: 77, agotado: false, nombre: "Geek Bar USA 20k", modelo: "20000 Puffs", precio: 90, img: "img/vapes/geek_bar_usa_20k.jpeg", sabores: [
+    { id: 84, categoria: 'vapes', activo: true, orden: 77, agotado: false, nombre: "Geek Bar USA 20k", modelo: "20000 Puffs", precio: 90, img: "img/vapes/Geek_bar_usa_20k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
         
     ]},
@@ -1019,7 +1019,27 @@ let listaProductos = [
         
     ]},
 
-    { id: 86, categoria: 'vapes', activo: true, orden: 79, agotado: false, nombre: "Upends 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/upends_50k.jpeg", sabores: [
+    { id: 86, categoria: 'vapes', activo: true, orden: 79, agotado: false, nombre: "Upends 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/Upends_50k.jpeg", sabores: [
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
+        
+    ]},
+
+    { id: 87, categoria: 'vapes', activo: true, orden: 80, agotado: false, nombre: "Upends 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/upends_50k.jpeg", sabores: [
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
+        
+    ]},
+
+    { id: 88, categoria: 'vapes', activo: true, orden: 81, agotado: false, nombre: "Upends 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/upends_50k.jpeg", sabores: [
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
+        
+    ]},
+
+    { id: 89, categoria: 'vapes', activo: true, orden: 82, agotado: false, nombre: "Upends 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/upends_50k.jpeg", sabores: [
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
+        
+    ]},
+
+    { id: 90, categoria: 'vapes', activo: true, orden: 83, agotado: false, nombre: "Upends 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/upends_50k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
         
     ]},
