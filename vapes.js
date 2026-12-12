@@ -984,7 +984,7 @@ let listaProductos = [
         { nombre: "Fcuking Fab", disponible: true },
     ]},
      
-    { id: 79, categoria: 'vapes', activo: true, orden: 72, agotado: false, nombre: "Nexa Pix 35k", modelo: "35000 Puffs", precio: 85, img: "img/vapes/nexa_pix_35k.webp", sabores: [
+    { id: 79, categoria: 'vapes', activo: true, orden: 72, agotado: false, nombre: "Nexa Pix 35k", modelo: "35000 Puffs", precio: 85, img: "img/vapes/nexa_pix_35k.jpeg", sabores: [
         { nombre: "Elige Tus Sabores En WhatsAPP", disponible: true },
         
     ]},
