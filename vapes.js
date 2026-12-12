@@ -998,6 +998,11 @@ let listaProductos = [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
         
     ]},
+
+    { id: 82, categoria: 'vapes', activo: true, orden: 75, agotado: false, nombre: "Nimmbox 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/nimmbox_50k.jpeg", sabores: [
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
+        
+    ]},
 ]
 
 
