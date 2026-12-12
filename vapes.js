@@ -985,63 +985,59 @@ let listaProductos = [
     ]},
      
     { id: 79, categoria: 'vapes', activo: true, orden: 72, agotado: false, nombre: "Nexa Pix 35k", modelo: "35000 Puffs", precio: 85, img: "img/vapes/nexa_pix_35k.jpeg", sabores: [
-        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },    
     ]},
 
      { id: 80, categoria: 'vapes', activo: true, orden: 73, agotado: false, nombre: "Crystal Mary 25k", modelo: "25000 Puffs", precio: 65, img: "img/vapes/crystal_mary_25k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
     ]},
 
      { id: 81, categoria: 'vapes', activo: true, orden: 74, agotado: false, nombre: "Tomoro 50k", modelo: "50000 Puffs", precio: 90, img: "img/vapes/tomoro_50k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
     ]},
 
     { id: 82, categoria: 'vapes', activo: true, orden: 75, agotado: false, nombre: "Nimmbox 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/nimmbox_50k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
     ]},
 
     { id: 83, categoria: 'vapes', activo: true, orden: 76, agotado: false, nombre: "Funda iPhone 30k", modelo: "30000 Puffs", precio: 30, img: "img/vapes/funda_30k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
     ]},
 
     { id: 84, categoria: 'vapes', activo: true, orden: 77, agotado: false, nombre: "Geek Bar USA 20k", modelo: "20000 Puffs", precio: 90, img: "img/vapes/Geekbar_usa_20k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
     ]},
 
     { id: 85, categoria: 'vapes', activo: true, orden: 78, agotado: false, nombre: "LUFFBAR 30k ", modelo: "30000 Puffs", precio: 85, img: "img/vapes/luffbar_30k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
     ]},
 
     { id: 86, categoria: 'vapes', activo: true, orden: 79, agotado: false, nombre: "Pachamama", modelo: "25000 Puffs", precio: 65, img: "img/vapes/pachamama_25k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
     ]},
 
     { id: 87, categoria: 'vapes', activo: true, orden: 80, agotado: false, nombre: "G-WIN 30k", modelo: "30000 Puffs", precio: 80, img: "img/vapes/g-win.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
     ]},
 
     { id: 88, categoria: 'vapes', activo: true, orden: 81, agotado: false, nombre: "Airfuze 20k", modelo: "20000 Puffs", precio: 45, img: "img/vapes/Airfuze.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
     ]},
 
     { id: 89, categoria: 'vapes', activo: true, orden: 82, agotado: false, nombre: "Off Stamp 16k", modelo: "16000 Puffs", precio: 55, img: "img/vapes/off_stamp.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
     ]},
 
-    { id: 90, categoria: 'vapes', activo: true, orden: 83, agotado: false, nombre: "Upends 50k", modelo: "50000 Puffs", precio: 75, img: "img/vapes/Upends_50k.jpeg", sabores: [
+    { id: 90, categoria: 'vapes', activo: true, orden: 83, agotado: false, nombre: "Geak Nexx 40k", modelo: "40000 Puffs", precio: 95, img: "img/vapes/geak_nexx_40k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
-        
+    ]},
+
+    { id: 91, categoria: 'vapes', activo: true, orden: 84, agotado: false, nombre: "Maskking Extre", modelo: "100000 Puffs", precio: 180, img: "img/vapes/maskking_extre_100k.jpeg", sabores: [
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
+    ]},
+
+    { id: 90, categoria: 'vapes', activo: true, orden: 83, agotado: false, nombre: "Pillow Talk 40k", modelo: "40000 Puffs", precio: 75, img: "pillow_talk_40k.jpeg", sabores: [
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true }, 
     ]},
 
 ]
