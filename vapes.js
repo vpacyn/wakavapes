@@ -985,7 +985,12 @@ let listaProductos = [
     ]},
      
     { id: 79, categoria: 'vapes', activo: true, orden: 72, agotado: false, nombre: "Nexa Pix 35k", modelo: "35000 Puffs", precio: 85, img: "img/vapes/nexa_pix_35k.jpeg", sabores: [
-        { nombre: "Elige Tus Sabores En WhatsAPP", disponible: true },
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
+        
+    ]},
+
+     { id: 80, categoria: 'vapes', activo: true, orden: 73, agotado: false, nombre: "Crystal Mary 25k", modelo: "25000 Puffs", precio: 65, img: "img/vapes/crystal_mary_25k.jpeg", sabores: [
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
         
     ]},
 ]
