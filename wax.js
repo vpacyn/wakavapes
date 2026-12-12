@@ -4,6 +4,7 @@ const listaProductosWax = [
     // ==================================================================================
     
     // ========== PRODUCTOS WAX ACTIVOS ==========
+    { id: 124, categoria: 'wax', activo: true, orden: 0, agotado: false, nombre: "Paqueterías", modelo: "Coste de Envío", precio: 400, img: "img/vapes/paqueteria.jpeg", sabores: [] },
     { id: 101, categoria: 'wax', activo: true, orden: 1, agotado: false, nombre: "Ace Ultra 2G",  modelo: "2 Gramos", precio: "COTIZAR", img: "img/wax/ace_ultra_2g.jpeg", sabores: [] },
     { id: 102, categoria: 'wax', activo: true, orden: 2, agotado: false, nombre: "Ace Ultra X Packman 2G",  modelo: "2 Gramos", precio: "COTIZAR", img: "img/wax/ace_ultra_x_packman_2g.jpeg", sabores: [] },
     { id: 103, categoria: 'wax', activo: false, orden: 3, agotado: false, nombre: "Cookies 2G",  modelo: "2 Gramos", precio: "COTIZAR", img: "img/wax/cookies_2g.jpeg", sabores: [] },
