@@ -148,7 +148,7 @@ let listaProductos = [
         { nombre: "Mojito Mint", disponible: true }
     ]},
 
-    { id: 2, categoria: 'vapes', activo: true, orden: 10, agotado: false, nombre: "Waka Slim 12K", modelo: "12000 Puffs", precio: 145, img: "img/vapes/waka_slim_12k.webp", sabores: [
+    { id: 2, categoria: 'vapes', activo: true, orden: 10, agotado: true, nombre: "Waka Slim 12K", modelo: "12000 Puffs", precio: 145, img: "img/vapes/waka_slim_12k.webp", sabores: [
         { nombre: "Cool Mint", disponible: true },
         { nombre: "Grape Mint", disponible: true },
         { nombre: "Peach Ice", disponible: true },
@@ -161,7 +161,7 @@ let listaProductos = [
         { nombre: "Watermelon Mint", disponible: true }
     ]},
 
-    { id: 38, categoria: 'vapes', activo: true, orden: 11, agotado: false, nombre: "Waka Go 10K", modelo: "10000 Puffs", precio: 135, img: "img/vapes/waka_go_10k.webp", sabores: [
+    { id: 38, categoria: 'vapes', activo: true, orden: 11, agotado: true, nombre: "Waka Go 10K", modelo: "10000 Puffs", precio: 135, img: "img/vapes/waka_go_10k.webp", sabores: [
         { nombre: "Mr Peach", disponible: true },
         { nombre: "Lychee Burst", disponible: true },
         { nombre: "Piña colada", disponible: true },
@@ -181,7 +181,7 @@ let listaProductos = [
     //  IPLAY
     // ══════════════════════════════════════════════════
 
-    { id: 41, categoria: 'vapes', activo: true, orden: 12, agotado: false, nombre: "iPlay Burst 45K", modelo: "45000 Puffs", precio: 185, img: "img/vapes/iplay_burst_45k.webp", sabores: [
+    { id: 41, categoria: 'vapes', activo: true, orden: 12, agotado: true, nombre: "iPlay Burst 45K", modelo: "45000 Puffs", precio: 185, img: "img/vapes/iplay_burst_45k.webp", sabores: [
         { nombre: "Raspberry Watermelon", disponible: true },
         { nombre: "Cool Mint", disponible: true },
         { nombre: "Pineapple Mango", disponible: true },
@@ -488,7 +488,7 @@ let listaProductos = [
         { nombre: "Pineapple", disponible: true }
     ]},
 
-    { id: 50, categoria: 'vapes', activo: true, orden: 36, agotado: false, nombre: "Lost Vape 7.5k", modelo: "7500 Puffs", precio: 25, img: "img/vapes/lost_vape_7.5k.webp", sabores: [
+    { id: 50, categoria: 'vapes', activo: true, orden: 36, agotado: true, nombre: "Lost Vape 7.5k", modelo: "7500 Puffs", precio: 25, img: "img/vapes/lost_vape_7.5k.webp", sabores: [
         { nombre: "Blue Mint", disponible: true },
         { nombre: "Watermelon Cream", disponible: true },
         { nombre: "Strawberry Kiwi", disponible: true },
@@ -583,7 +583,7 @@ let listaProductos = [
         { nombre: "Hawaii Punch", disponible: true }
     ]},
 
-    { id: 30, categoria: 'vapes', activo: true, orden: 42, agotado: false, nombre: "Fire XL 6K", modelo: "6000 Puffs", precio: 15, img: "img/vapes/fire_XL_6k.webp", sabores: [
+    { id: 30, categoria: 'vapes', activo: true, orden: 42, agotado: true, nombre: "Fire XL 6K", modelo: "6000 Puffs", precio: 15, img: "img/vapes/fire_XL_6k.webp", sabores: [
         { nombre: "Juice Orange", disponible: true },
         { nombre: "Green Apple", disponible: true },
         { nombre: "Soul Mint", disponible: true }
@@ -604,7 +604,7 @@ let listaProductos = [
         { nombre: "Strawberry Kiwi", disponible: true }
     ]},
 
-    { id: 35, categoria: 'vapes', activo: true, orden: 44, agotado: false, nombre: "Caliburn GK3 6K", modelo: "6000 Puffs", precio: 25, img: "img/vapes/calibur_6k.webp", sabores: [
+    { id: 35, categoria: 'vapes', activo: true, orden: 44, agotado: true, nombre: "Caliburn GK3 6K", modelo: "6000 Puffs", precio: 25, img: "img/vapes/calibur_6k.webp", sabores: [
         { nombre: "Grape Ice", disponible: true },
         { nombre: "Miami Mint", disponible: true },
         { nombre: "Double Apple", disponible: true },
@@ -804,7 +804,7 @@ let listaProductos = [
     // — Borradores para rellenar (últimos 2 IDs activos: 63 y 64) —
     // Siguiente orden disponible: 58 en adelante
 
-    { id: 65, categoria: 'vapes', activo: true, orden: 58, agotado: false, nombre: "GEEK USA PULSE 40k", modelo: "40000 Puffs", precio: 99, img: "img/vapes/geek_usa_40k.jpeg", sabores: [
+    { id: 65, categoria: 'vapes', activo: true, orden: 58, agotado: true, nombre: "GEEK USA PULSE 40k", modelo: "40000 Puffs", precio: 99, img: "img/vapes/geek_usa_40k.jpeg", sabores: [
         { nombre: "Watermelon Ice", disponible: true },
         { nombre: "Peach Mango Watermelon", disponible: true },
         { nombre: "Sour Mango Pineapple", disponible: true },
