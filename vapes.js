@@ -993,6 +993,11 @@ let listaProductos = [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
         
     ]},
+
+     { id: 81, categoria: 'vapes', activo: true, orden: 74, agotado: false, nombre: "Tomoro 50k", modelo: "50000 Puffs", precio: 90, img: "img/vapes/tomoro_50k.jpeg", sabores: [
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
+        
+    ]},
 ]
 
 
