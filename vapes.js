@@ -63,7 +63,7 @@ let listaProductos = [
         { nombre: "Danonino Creamy", disponible: true }
     ]},
 
-    { id: 4, categoria: 'vapes', activo: true, orden: 5, agotado: false, nombre: "Waka Blade 33K", modelo: "33000 Puffs", precio: 225, img: "img/vapes/waka_blade_33k.webp", sabores: [
+    { id: 4, categoria: 'vapes', activo: true, orden: 5, agotado: true, nombre: "Waka Blade 33K", modelo: "33000 Puffs", precio: 225, img: "img/vapes/waka_blade_33k.webp", sabores: [
         { nombre: "Skittles", disponible: false },
         { nombre: "Lychee Ice", disponible: true },
         { nombre: "Peach", disponible: true },
@@ -99,7 +99,7 @@ let listaProductos = [
         { nombre: "Strawberry Burst", disponible: true }
     ]},
 
-    { id: 3, categoria: 'vapes', activo: true, orden: 7, agotado: false, nombre: "Waka Titan 30K", modelo: "30000 Puffs", precio: 215, img: "img/vapes/waka_titan_30k.webp", sabores: [
+    { id: 3, categoria: 'vapes', activo: true, orden: 7, agotado: true, nombre: "Waka Titan 30K", modelo: "30000 Puffs", precio: 215, img: "img/vapes/waka_titan_30k.webp", sabores: [
         { nombre: "Fresh Mint", disponible: false },
         { nombre: "Watermelon Ice", disponible: false },
         { nombre: "Peach Blue Raspberry Ice", disponible: false },
@@ -132,7 +132,7 @@ let listaProductos = [
         { nombre: "Watermelon Chill", disponible: true }
     ]},
 
-    { id: 1, categoria: 'vapes', activo: true, orden: 9, agotado: false, nombre: "Waka DM 15K", modelo: "15000 Puffs", precio: 175, img: "img/vapes/waka_15k.webp", sabores: [
+    { id: 1, categoria: 'vapes', activo: true, orden: 9, agotado: true, nombre: "Waka DM 15K", modelo: "15000 Puffs", precio: 175, img: "img/vapes/waka_15k.webp", sabores: [
         { nombre: "Fresh Mint", disponible: true },
         { nombre: "Peach Blue Raspberry", disponible: true },
         { nombre: "Cherry Berry", disponible: true },
@@ -438,7 +438,7 @@ let listaProductos = [
         { nombre: "Mango Peach Pineapple", disponible: true }
     ]},
 
-    { id: 31, categoria: 'vapes', activo: true, orden: 32, agotado: false, nombre: "Rodman 9.1k", modelo: "9100 Puffs", precio: 45, img: "img/vapes/rodman_9k.webp", sabores: [
+    { id: 31, categoria: 'vapes', activo: true, orden: 32, agotado: true, nombre: "Rodman 9.1k", modelo: "9100 Puffs", precio: 45, img: "img/vapes/rodman_9k.webp", sabores: [
         { nombre: "Juicy Grape", disponible: true },
         { nombre: "Lush ice", disponible: true },
         { nombre: "Pineapple banana", disponible: true },
@@ -618,7 +618,7 @@ let listaProductos = [
         { nombre: "Crazy Berry", disponible: true }
     ]},
 
-    { id: 21, categoria: 'vapes', activo: true, orden: 45, agotado: false, nombre: "Novo Bar AL6000", modelo: "6000 Puffs", precio: 25, img: "img/vapes/novo_bar_6k.webp", sabores: [
+    { id: 21, categoria: 'vapes', activo: true, orden: 45, agotado: true, nombre: "Novo Bar AL6000", modelo: "6000 Puffs", precio: 25, img: "img/vapes/novo_bar_6k.webp", sabores: [
         { nombre: "Cranberry Grape", disponible: true },
         { nombre: "Passion Fruit Lemonade", disponible: true },
         { nombre: "Cherry Cola", disponible: true }
@@ -766,7 +766,7 @@ let listaProductos = [
         { nombre: "Triple Berry", disponible: true }
     ]},
 
-    { id: 62, categoria: 'vapes', activo: true, orden: 57, agotado: false, nombre: "Extre Bar 40k", modelo: "40000 Puffs", precio: 125, img: "img/vapes/extrebar_40k.webp", sabores: [
+    { id: 62, categoria: 'vapes', activo: true, orden: 57, agotado: false, nombre: "Extre Bar 40k", modelo: "40000 Puffs", precio: 99, img: "img/vapes/extrebar_40k.webp", sabores: [
         { nombre: "Pink & Blue", disponible: true },
         { nombre: "Miami Mint", disponible: true },
         { nombre: "Cool Mint", disponible: true },
@@ -1040,6 +1040,9 @@ let listaProductos = [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true }, 
     ]},
 
+    { id: 91, categoria: 'vapes', activo: true, orden: 84, agotado: false, nombre: "Paqueterías", modelo: "Coste de Envío", precio: 400, img: "img/vapes/paqueteria.jpeg", sabores: [
+        { nombre: "Escoge tus sabores por WhatsApp", disponible: true }, 
+    ]},
 ]
 
 
