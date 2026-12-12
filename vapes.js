@@ -1009,7 +1009,7 @@ let listaProductos = [
         
     ]},
 
-    { id: 84, categoria: 'vapes', activo: true, orden: 77, agotado: false, nombre: "Geek Bar USA 20k", modelo: "20000 Puffs", precio: 90, img: "img/vapes/Geek_bar_usa_20k.jpeg", sabores: [
+    { id: 84, categoria: 'vapes', activo: true, orden: 77, agotado: false, nombre: "Geek Bar USA 20k", modelo: "20000 Puffs", precio: 90, img: "img/vapes/Geekbar_usa_20k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
         
     ]},
