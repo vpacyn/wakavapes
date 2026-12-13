@@ -1040,7 +1040,7 @@ let listaProductos = [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true }, 
     ]},
 
-    { id: 91, categoria: 'vapes', activo: false, orden: 84, agotado: false, nombre: "Paqueterías", modelo: "Coste de Envío", precio: 400, img: "img/vapes/paqueteria", sabores: [
+    { id: 91, categoria: 'vapes', activo: true, orden: 0, agotado: false, nombre: "Paqueterías", modelo: "Coste de Envío", precio: 400, img: "img/vapes/paqueteria", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true }, 
     ]},
 ]
