@@ -379,6 +379,10 @@
             return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(cantidad);
         };
 
+        // Un producto es "cotizar" si es wax y su interruptor cotizar NO es false.
+        // (en wax.js: cotizar: true = COTIZAR PRECIO, cotizar: false = se vende al precio)
+        const esCotizar = (p) => !!p && p.categoria === 'wax' && p.cotizar !== false;
+
         // TICKER: mensajes y tiempo de rotación (necesarios para iniciarTicker)
         const MENSAJES_TICKER = [
             'Los precios mas bajos del mercado',
@@ -804,8 +808,7 @@
                 }
                 
                 // Verificar si es producto wax
-                const productoOriginal = listaProductos.find(p => p.id === item.id);
-                const esWax = productoOriginal && productoOriginal.categoria === 'wax';
+                const esWax = esCotizar(listaProductos.find(p => p.id === item.id));
                 
                 const cantidad = parseInt(item.cantidad, 10) || 1;
                 const precio = parseFloat(item.precio) || 0;
@@ -889,7 +892,7 @@
                 
                 coincidencias.forEach(prod => {
                     const item = document.createElement('div');
-                    const esWax = prod.categoria === 'wax';
+                    const esWax = esCotizar(prod);
                     item.className = 'resultado-item' + (prod.agotado ? ' resultado-agotado' : '');
                     
                     // Crear elementos en lugar de usar innerHTML para mejor rendimiento
@@ -1127,7 +1130,7 @@
             lista.forEach((prod, idx) => {
                 const tarjeta = document.createElement('div');
                 const estaAgotado = prod.agotado === true;
-                const esWax = prod.categoria === 'wax';
+                const esWax = esCotizar(prod);
                 tarjeta.className = 'tarjeta-producto' + (estaAgotado ? ' producto-agotado' : '');
                 tarjeta.setAttribute('data-product-id', prod.id);
                 // Agregar un delay mínimo escalonado (max 8 productos con delay)
@@ -1646,8 +1649,7 @@
                     }
                     
                     // Verificar si es producto wax
-                    const productoOriginal = listaProductos.find(p => p.id === it.id);
-                    const esWax = productoOriginal && productoOriginal.categoria === 'wax';
+                    const esWax = esCotizar(listaProductos.find(p => p.id === it.id));
                     
                     const cantidad = parseInt(it.cantidad, 10) || 1;
                     const precio = parseFloat(it.precio) || 0;
@@ -1851,8 +1853,7 @@
             carrito.forEach((it) => {
                 try {
                     // Verificar si es producto wax
-                    const productoOriginal = listaProductos.find(p => p.id === it.id);
-                    const esWax = productoOriginal && productoOriginal.categoria === 'wax';
+                    const esWax = esCotizar(listaProductos.find(p => p.id === it.id));
                     
                     const subtotal = (parseInt(it.cantidad,10) || 0) * it.precio;
                     // Wax no suma al total
@@ -1984,8 +1985,7 @@
 
             carrito.forEach((it) => {
                 // Verificar si es producto wax
-                const productoOriginal = listaProductos.find(p => p.id === it.id);
-                const esWax = productoOriginal && productoOriginal.categoria === 'wax';
+                const esWax = esCotizar(listaProductos.find(p => p.id === it.id));
                 
                 const subtotal = (parseInt(it.cantidad,10) || 0) * it.precio;
                 // Wax no suma al total
