@@ -18,11 +18,11 @@ const listaProductosWax = [
     
         // ========== PRODUCTOS WAX NUEVOS ==========
     { id: 112, categoria: 'wax', activo: true, orden: 12, agotado: false, nombre: "Escobars P&J 3G",  modelo: "3 Gramos", precio: "COTIZAR", img: "img/wax/escobars_p&j_3g.jpeg", sabores: [] },
-    { id: 113, categoria: 'wax', activo: true, orden: 13, agotado: false, nombre: "Luigi Pre 2G",  modelo: "2 Gramos", precio: "COTIZAR", img: "img/wax/luigi_pre_2g.jpeg", sabores: [] },
+    { id: 113, categoria: 'wax', activo: true, orden: 13, agotado: false, nombre: "Luigi + Pre 2G",  modelo: "2 Gramos", precio: "COTIZAR", img: "img/wax/luigi_pre_2g.jpeg", sabores: [] },
     { id: 114, categoria: 'wax', activo: true, orden: 14, agotado: false, nombre: "Cookies 1G",  modelo: "1 Gramo", precio: "COTIZAR", img: "img/wax/cookies_1g.jpeg", sabores: [] },
     { id: 115, categoria: 'wax', activo: true, orden: 15, agotado: false, nombre: "Ace Ultra Rose 2G",  modelo: "2 Gramos", precio: "COTIZAR", img: "img/wax/ace_ultra_rose_2g.jpeg", sabores: [] },
     { id: 116, categoria: 'wax', activo: true, orden: 16, agotado: false, nombre: "420 Turbo 12G",  modelo: "12 Gramos", precio: "COTIZAR", img: "img/wax/420_turbo_12g.jpeg", sabores: [] },
-    { id: 117, categoria: 'wax', activo: true, orden: 17, agotado: false, nombre: "Backpack X Runtz",  modelo: "COTIZAR", precio: "COTIZAR", img: "img/wax/backpack_x_runtz.jpeg", sabores: [] },
+    { id: 117, categoria: 'wax', activo: true, orden: 17, agotado: false, nombre: "Backpack Boyz X Runtz",  modelo: "COTIZAR", precio: "COTIZAR", img: "img/wax/backpack_x_runtz.jpeg", sabores: [] },
     { id: 118, categoria: 'wax', activo: true, orden: 18, agotado: false, nombre: "Snooze Pillows 2G",  modelo: "2 Gramos", precio: "COTIZAR", img: "img/wax/snooze_pillows_2g.jpeg", sabores: [] },
     { id: 119, categoria: 'wax', activo: true, orden: 19, agotado: false, nombre: "Push 2G",  modelo: "2 Gramos", precio: "COTIZAR", img: "img/wax/push_2g.jpeg", sabores: [] },
     { id: 120, categoria: 'wax', activo: true, orden: 20, agotado: false, nombre: "Big Ripper 2G",  modelo: "2 Gramos", precio: "COTIZAR", img: "img/wax/big_ripper_2g.jpeg", sabores: [] },
