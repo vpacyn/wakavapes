@@ -17,9 +17,9 @@ const listaProductosWax = [
     { id: 111, categoria: 'wax', activo:  false, orden: 9, agotado: false, nombre: "Rick and Morty 2G", modelo: "2 Gramos", precio: 250, img: "img/wax/rick_and_morty.webp", sabores: [] },
 
         // ========== PRODUCTOS WAX NUEVOS ==========
-    { id: 112, categoria: 'wax', activo: true, orden: 12, agotado: false, nombre: "Escobars P&J 3G",  modelo: "3 Gramos", precio: 250, img: "img/wax/escobars_p&j_3g.jpeg", sabores: [] },
+    { id: 112, categoria: 'wax', activo: true, orden: 12, agotado: false, nombre: "Escobars P&J 3G",  modelo: "3 Gramos", precio: 150, img: "img/wax/escobars_p&j_3g.jpeg", sabores: [] },
     { id: 113, categoria: 'wax', activo: false, orden: 13, agotado: false, nombre: "Luigi + Pre 2G",  modelo: "2 Gramos", precio: 250, img: "img/wax/luigi_pre_2g.jpeg", sabores: [] },
-    { id: 114, categoria: 'wax', activo: true, orden: 14, agotado: false, nombre: "Cookies 1G", modelo: "1 Gramo", precio: 250, img: "img/wax/cookies_1g.jpeg", sabores: [] },
+    { id: 114, categoria: 'wax', activo: true, orden: 14, agotado: false, nombre: "Cookies 1G", modelo: "1 Gramo", precio: 150, img: "img/wax/cookies_1g.jpeg", sabores: [] },
     { id: 115, categoria: 'wax', activo: true, orden: 15, agotado: false, nombre: "Ace Ultra Rose 2G",  modelo: "2 Gramos", precio: 250, img: "img/wax/ace_ultra_rose_2g.jpeg", sabores: [] },
     { id: 116, categoria: 'wax', activo: true, orden: 16, agotado: false, nombre: "420 Turbo 12G",  modelo: "12 Gramos", precio: 300, img: "img/wax/420_turbo_12g.jpeg", sabores: [] },
     { id: 117, categoria: 'wax', activo: true, orden: 17, agotado: false, nombre: "Backpack Boyz X Runtz",  modelo: "COTIZAR", precio: 250, img: "img/wax/backpack_x_runtz.jpeg", sabores: [] },
