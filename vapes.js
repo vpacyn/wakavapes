@@ -337,7 +337,7 @@ let listaProductos = [
         { nombre: "Meta Moon Soda", disponible: true }
     ]},
 
-    { id: 10, categoria: 'vapes', activo: true, orden: 22, agotado: false, nombre: "Flamingo 30K", modelo: "30000 Puffs", precio: 70, img: "img/vapes/flamingo_30k.webp", sabores: [
+    { id: 10, categoria: 'vapes', activo: true, orden: 22, agotado: true, nombre: "Flamingo 30K", modelo: "30000 Puffs", precio: 70, img: "img/vapes/flamingo_30k.webp", sabores: [
         { nombre: "Banana Coconut", disponible: true },
         { nombre: "Blue Raspberry Magic Cotton", disponible: true },
         { nombre: "Strawberry banana", disponible: true },
