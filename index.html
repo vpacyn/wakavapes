@@ -166,7 +166,7 @@
                 <!-- Tarjeta WAX -->
                 <div class="landing-card" onclick="mostrarCatalogoWax()" role="button" tabindex="0" aria-label="Ver catálogo de wax al mayoreo" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mostrarCatalogoWax();}">
                     <div class="landing-card-image">
-                        <img src="img/wax/portada_wax.webp" alt="Catálogo de concentrados wax al mayoreo" loading="lazy" decoding="async">
+                        <img src="img/wax/portada_wax.jpeg" alt="Catálogo de concentrados wax al mayoreo" loading="lazy" decoding="async">
                         <div class="landing-card-overlay"></div>
                     </div>
                     <div class="landing-card-content">
@@ -201,7 +201,7 @@
             <!-- Bloque WAX -->
             <article class="promo-block promo-block-reverse">
                 <div class="promo-image">
-                    <img src="img/wax/portada_wax.webp" alt="Concentrados wax disponibles para cotización al mayoreo" loading="lazy" decoding="async">
+                    <img src="img/wax/portada_wax.jpeg" alt="Concentrados wax disponibles para cotización al mayoreo" loading="lazy" decoding="async">
                 </div>
                 <div class="promo-content">
                     <span class="badge-mayoreo"><i class="ph ph-package"></i> Cotización mayoreo</span>
@@ -432,7 +432,7 @@
                 id: 'wax',
                 titulo: 'Catálogo Wax',
                 subtitulo: 'Los mejores concentrados',
-                img: 'img/wax/portada_wax.webp',
+                img: 'img/wax/portada_wax.jpeg',
                 disponible: true,
                 visible: true,
                 orden: 2
@@ -1059,7 +1059,7 @@
             // Obtener la configuración de la sección de wax
             const seccionWax = CONFIG_SECCIONES.find(s => s.id === 'wax');
             if (seccionWax && seccionWax.visible && seccionWax.disponible) {
-                const imgPortadaWax = seccionWax.img || 'img/wax/portada_wax.webp';
+                const imgPortadaWax = seccionWax.img || 'img/wax/portada_wax.jpeg';
                 
                 // Crear la tarjeta de wax con nuevo estilo
                 const divWax = document.createElement('div');
