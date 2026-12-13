@@ -303,7 +303,7 @@ let listaProductos = [
         { nombre: "Sabores mixtos", disponible: true }
     ]},
 
-    { id: 60, categoria: 'vapes', activo: true, orden: 20, agotado: false, nombre: "EBCREATE BC PRO 2026", modelo: "40000 Puffs", precio: 135, img: "img/vapes/ebcreate_bc_pro_40k.webp", sabores: [
+    { id: 60, categoria: 'vapes', activo: true, orden: 20, agotado: false, nombre: "EBCREATE BC PRO 2026", modelo: "40000 Puffs", precio: 99, img: "img/vapes/ebcreate_bc_pro_40k.webp", sabores: [
         { nombre: "Pink Lemonade", disponible: true },
         { nombre: "Strawberry Kiwi", disponible: true },
         { nombre: "Blue Razz Ice", disponible: true },
@@ -877,7 +877,7 @@ let listaProductos = [
         { nombre: "Sour Fcking Fab", disponible: true },
 
     ]},
-         { id: 71, categoria: 'vapes', activo: true, orden: 64, agotado: false, nombre: "Lost Angel 50k", modelo: "50000 Puffs", precio: 125, img: "img/vapes/Lost_angel_50k.webp", sabores: [
+         { id: 71, categoria: 'vapes', activo: true, orden: 64, agotado: false, nombre: "Lost Angel 50k", modelo: "50000 Puffs", precio: 99, img: "img/vapes/Lost_angel_50k.webp", sabores: [
         { nombre: "ICE MINTZ", disponible: true },
         { nombre: "TROPICAL BOOM", disponible: true },
         { nombre: "FCUKING FAB", disponible: true },
