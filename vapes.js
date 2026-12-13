@@ -1036,11 +1036,11 @@ let listaProductos = [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true },
     ]},
 
-    { id: 90, categoria: 'vapes', activo: true, orden: 83, agotado: false, nombre: "Pillow Talk 40k", modelo: "40000 Puffs", precio: 75, img: "pillow_talk_40k.jpeg", sabores: [
+    { id: 90, categoria: 'vapes', activo: true, orden: 83, agotado: false, nombre: "Pillow Talk 40k", modelo: "40000 Puffs", precio: 75, img: "img/vapes/pillow_talk_40k.jpeg", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true }, 
     ]},
 
-    { id: 91, categoria: 'vapes', activo: false, orden: 84, agotado: false, nombre: "Paqueterías", modelo: "Coste de Envío", precio: 400, img: "pillow_talk_40k.jpeg", sabores: [
+    { id: 91, categoria: 'vapes', activo: false, orden: 84, agotado: false, nombre: "Paqueterías", modelo: "Coste de Envío", precio: 400, img: "img/vapes/paqueteria", sabores: [
         { nombre: "Escoge tus sabores por WhatsApp", disponible: true }, 
     ]},
 ]
