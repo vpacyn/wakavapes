@@ -636,7 +636,7 @@ let listaProductos = [
         { nombre: "Mango Peach Watermelon", disponible: true }
     ]},
 
-    { id: 37, categoria: 'vapes', activo: true, orden: 47, agotado: true, nombre: "Death Row 5K", modelo: "5000 Puffs", precio: 20, img: "img/vapes/death_row_5k.webp", sabores: [
+    { id: 37, categoria: 'vapes', activo: true, orden: 47, agotado: false, nombre: "Death Row 5K", modelo: "5000 Puffs", precio: 20, img: "img/vapes/death_row_5k.webp", sabores: [
         { nombre: "Blue Razz", disponible: true },
         { nombre: "Mango Grape", disponible: true },
         { nombre: "Cherry Ice", disponible: true },
