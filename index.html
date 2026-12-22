@@ -576,7 +576,7 @@
                 if (gridEl && gridEl.style.display === 'block') {
                     // Solo actualizar si ya estamos en la vista del carrito
                     const contenedor = document.getElementById('grid-productos');
-                    if (contenedor && contenedor.querySelector('.carrito-header')) {
+                    if (contenedor && contenedor.querySelector('.carrito-header-sticky')) {
                         abrirCarrito();
                     }
                 }
@@ -808,15 +808,47 @@
             }
         }
 
+        // Totales únicos del carrito: TODOS los indicadores (badges, total
+        // del panel y barra «Carrito (n) Total») salen de esta misma cuenta
+        // para que nunca se desincronicen. El total excluye los productos
+        // a cotizar (wax), igual que en el panel y en la vista de carrito.
+        function totalesCarrito() {
+            let unidades = 0;
+            let total = 0;
+            carrito.forEach(it => {
+                const cantidad = parseInt(it.cantidad, 10) || 0;
+                unidades += cantidad;
+                const prod = (typeof listaProductos !== 'undefined') ? listaProductos.find(p => p.id === it.id) : null;
+                if (!esCotizar(prod)) total += (parseFloat(it.precio) || 0) * cantidad;
+            });
+            return { unidades, total };
+        }
+
+        // «Pop» breve de un badge cuando cambia la cantidad. La animación
+        // vive en el CSS (clase .badge-pop) y se apaga sola con
+        // prefers-reduced-motion; antes el pop era un transform inline
+        // que solo alcanzaba al badge de la barra superior.
+        function popBadge(el) {
+            if (!el) return;
+            el.classList.remove('badge-pop');
+            void el.offsetWidth; // reinicia la animación si ya estaba corriendo
+            el.classList.add('badge-pop');
+        }
+
         function actualizarBadgeCarrito() {
+            const { unidades, total } = totalesCarrito();
             const badge = document.getElementById('carrito-count');
-            const totalQty = carrito.reduce((sum, it) => sum + (parseInt(it.cantidad, 10) || 0), 0);
-            badge.innerText = totalQty;
-            badge.style.transform = "scale(1.3)";
-            setTimeout(() => badge.style.transform = "scale(1)", 200);
-            // actualizar badge flotante
             const waBadge = document.getElementById('whatsapp-badge');
-            if (waBadge) waBadge.innerText = totalQty;
+            const cambio = (badge && badge.innerText !== String(unidades)) || (waBadge && waBadge.innerText !== String(unidades));
+            if (badge) badge.innerText = unidades;
+            if (waBadge) waBadge.innerText = unidades;
+            if (cambio) { popBadge(badge); popBadge(waBadge); }
+            // Barra de la vista de carrito (si está en pantalla): misma
+            // cuenta de unidades y mismo total que el panel y los badges
+            const headerCount = document.getElementById('carrito-header-count');
+            if (headerCount) headerCount.innerText = unidades;
+            const headerTotal = document.getElementById('carrito-header-total');
+            if (headerTotal) headerTotal.innerText = formatearDinero(total);
         }
         
         function guardarEnCarrito(mostrarConfirmacion = true) {
@@ -911,16 +943,21 @@
             }
             
             const contenedor = document.getElementById('grid-productos');
-            // Total estimado del carrito (los productos a cotizar no suman)
-            const totalCarrito = carrito.reduce((acc, item) => {
-                const prodItem = listaProductos.find(p => p.id === item.id);
-                if (esCotizar(prodItem)) return acc;
-                return acc + (parseFloat(item.precio) || 0) * (parseInt(item.cantidad, 10) || 1);
-            }, 0);
-            // Header del carrito con botón COMPRAR YA integrado
+            // Cuenta en UNIDADES y total sin cotizar: las mismas cifras de
+            // totalesCarrito() que alimentan los badges y el panel, para
+            // que la barra nunca quede desactualizada frente a ellos
+            const { unidades: unidadesCarrito, total: totalCarrito } = totalesCarrito();
+            // Header del carrito con botón COMPRAR YA integrado.
+            // Las cadenitas y las placas de metal solo se ven cuando la
+            // barra queda pegada arriba (clase .is-stuck que pone
+            // vigilarBarraCarrito): la barra «cuelga» de la navegación.
             contenedor.innerHTML = `<div class="carrito-header-sticky" style="grid-column: 1 / -1;">
-                <span class="carrito-titulo">Carrito (${carrito.length})</span>
-                <span class="carrito-total-header">Total: <span>${formatearDinero(totalCarrito)}</span></span>
+                <span class="cadena cadena-izq" aria-hidden="true">${svgCadena()}</span>
+                <span class="cadena cadena-der" aria-hidden="true">${svgCadena()}</span>
+                <span class="placa-metal placa-izq" aria-hidden="true"></span>
+                <span class="placa-metal placa-der" aria-hidden="true"></span>
+                <span class="carrito-titulo">Carrito (<span id="carrito-header-count">${unidadesCarrito}</span>)</span>
+                <span class="carrito-total-header">Total: <span id="carrito-header-total">${formatearDinero(totalCarrito)}</span></span>
                 <button class="btn-comprar-carrito" onclick="sendWholeOrderWhatsApp()">
                     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg> Comprar Ya
                 </button>
@@ -944,6 +981,12 @@
                 
                 const tarjeta = document.createElement('div');
                 tarjeta.className = 'tarjeta-producto';
+                // data-clave identifica la línea (id+variante) para poder
+                // animar su salida al quitarla del carrito
+                tarjeta.dataset.clave = claveItem(item);
+                // Mini «pop» del número si la cantidad cambió desde el
+                // último pintado de esta vista
+                const claseQty = (_gridCantPrev[claveItem(item)] !== undefined && _gridCantPrev[claveItem(item)] !== cantidad) ? 'qty-number qty-pop' : 'qty-number';
                 tarjeta.innerHTML = `
                     <div class="img-wrapper" style="--img-bg:url('${item.img || 'img/iconos/wakavapes_icono.webp'}')"><img src="${item.img || 'img/iconos/wakavapes_icono.webp'}" alt="${item.nombre || 'Producto'}" onerror="this.onerror=null;this.src='img/iconos/wakavapes_icono.webp'"></div>
                     <div class="info-card carrito-card-info">
@@ -951,7 +994,7 @@
                         ${varianteVisible(item.variante) ? `<p class="variante-text">${varianteVisible(item.variante)}</p>` : ''}
                         <div class="qty-controls-carrito">
                             <button class="btn-cant" type="button" onclick="event.stopPropagation(); updateItemCantidad(${item.id}, '${encodeURIComponent(item.variante || '')}', -1)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg></button>
-                            <span class="qty-number">${cantidad}</span>
+                            <span class="${claseQty}">${cantidad}</span>
                             <button class="btn-cant" type="button" onclick="event.stopPropagation(); updateItemCantidad(${item.id}, '${encodeURIComponent(item.variante || '')}', 1)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></button>
                         </div>
                         <p class="subtotal-text">${precioMostrar}</p>
@@ -966,6 +1009,11 @@
                 }
                 contenedor.appendChild(tarjeta);
             });
+            // Recordar cantidades pintadas (para el «pop» del siguiente cambio)
+            _gridCantPrev = {};
+            carrito.forEach(it => { _gridCantPrev[claveItem(it)] = parseInt(it.cantidad, 10) || 0; });
+            // Cadenitas de la barra: vigilar cuándo queda pegada arriba
+            vigilarBarraCarrito();
         }
 
         // ============ OPTIMIZACIÓN: DEBOUNCE PARA BÚSQUEDA ============
@@ -1809,6 +1857,73 @@
             syncCarritoViewIfOpen();
         }
 
+        // ============ Animación y sincronía del carrito ============
+        // Clave única de una línea del carrito (producto + variante)
+        function claveItem(it) { return it.id + '|' + encodeURIComponent(it.variante || ''); }
+        // Estado del pintado anterior (panel y vista de carrito) para
+        // animar SOLO lo que cambia: líneas que entran y cantidades
+        // que hacen «pop»; nada de parpadeos en cada re-render
+        let _fcClavesPrev = new Set();
+        let _fcCantPrev = {};
+        let _gridCantPrev = {};
+
+        // Cadenita de eslabones metálicos (SVG) que cuelga de la barra
+        // de navegación hasta la barra del carrito cuando queda pegada
+        function svgCadena() {
+            return `<svg width="15" height="32" viewBox="0 0 14 30" fill="none" aria-hidden="true" focusable="false"><ellipse cx="7" cy="5.5" rx="4" ry="5" fill="#CFCBC0" stroke="#161513" stroke-width="2"/><ellipse cx="7" cy="15" rx="5" ry="4" fill="#E3E0D5" stroke="#161513" stroke-width="2"/><ellipse cx="7" cy="24.5" rx="4" ry="5" fill="#CFCBC0" stroke="#161513" stroke-width="2"/></svg>`;
+        }
+
+        // Marca la barra del carrito con .is-stuck cuando queda pegada
+        // arriba (sticky): solo entonces se ven las cadenitas y el
+        // balanceo sutil. El límite coincide con el top del CSS.
+        let _barraScrollActivo = false;
+        function vigilarBarraCarrito() {
+            const revisar = () => {
+                const barra = document.querySelector('.carrito-header-sticky');
+                if (!barra) return;
+                const limite = window.innerWidth <= 640 ? 118 : 124;
+                barra.classList.toggle('is-stuck', barra.getBoundingClientRect().top <= limite + 1);
+            };
+            revisar();
+            if (!_barraScrollActivo) {
+                _barraScrollActivo = true;
+                let ticking = false;
+                window.addEventListener('scroll', () => {
+                    if (ticking) return;
+                    ticking = true;
+                    requestAnimationFrame(() => { ticking = false; revisar(); });
+                }, { passive: true });
+                window.addEventListener('resize', revisar);
+            }
+        }
+
+        // Salida suave al quitar una línea: la tarjeta/renglón visible
+        // (panel y/o vista de carrito) se desvanece, se desliza y se
+        // encoge ANTES de re-renderizar, para que el layout no salte.
+        // Con movimiento reducido (o si la línea no está en pantalla)
+        // el cambio se aplica al instante.
+        function animarSalidaItem(id, variante, alTerminar) {
+            const clave = id + '|' + encodeURIComponent(variante || '');
+            const panel = document.getElementById('floating-cart-panel');
+            const gridEl = document.getElementById('seccion-grid');
+            const selector = '[data-clave="' + clave + '"]';
+            const visibles = [];
+            if (panel && panel.classList.contains('open')) {
+                visibles.push(...panel.querySelectorAll(selector));
+            }
+            if (gridEl && gridEl.style.display === 'block') {
+                visibles.push(...document.querySelectorAll('#grid-productos ' + selector));
+            }
+            const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!visibles.length || sinMovimiento) { alTerminar(); return; }
+            visibles.forEach(el => {
+                el.style.height = el.offsetHeight + 'px';
+                el.classList.add('item-saliendo');
+                requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('item-saliendo-go')));
+            });
+            setTimeout(alTerminar, 310);
+        }
+
         // Floating cart UI
         function renderFloatingCart() {
             const list = document.getElementById('floating-cart-list');
@@ -1818,6 +1933,8 @@
                 if (carrito.length === 0) {
                     list.innerHTML = '<div class="fc-empty"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg></div><strong>Tu carrito está vacío</strong><p>Agrega productos del catálogo y aparecerán aquí.</p><button class="fc-empty-btn" onclick="closeFloatingCart(); mostrarCatalogoCompleto();">Ver catálogo</button></div>';
                     document.getElementById('floating-total').innerText = formatearDinero(0);
+                    _fcClavesPrev = new Set();
+                    _fcCantPrev = {};
                     return;
                 }
                 let total = 0;
@@ -1843,6 +1960,16 @@
                     
                     const row = document.createElement('div');
                     row.className = 'floating-cart-item';
+                    // data-clave identifica la línea para su animación de salida
+                    const clave = claveItem(it);
+                    row.dataset.clave = clave;
+                    // Entrada suave SOLO si la línea es nueva y el panel
+                    // está abierto; «pop» del número si cambió su cantidad
+                    const panelEl2 = document.getElementById('floating-cart-panel');
+                    if (panelEl2 && panelEl2.classList.contains('open') && !_fcClavesPrev.has(clave)) {
+                        row.classList.add('fci-enter');
+                    }
+                    const qtyCambio = _fcCantPrev[clave] !== undefined && _fcCantPrev[clave] !== cantidad;
                     row.innerHTML = `
                         <img src="${it.img || 'img/iconos/wakavapes_icono.webp'}" onerror="this.onerror=null;this.src='img/iconos/wakavapes_icono.webp'" alt="${it.nombre || 'Producto'}">
                         <div class="fci-info">
@@ -1861,14 +1988,24 @@
                             </button>
                         </div>
                     `;
+                    if (qtyCambio) {
+                        const qtyEl = row.querySelector('.fci-qty');
+                        if (qtyEl) qtyEl.classList.add('qty-pop');
+                    }
                     list.appendChild(row);
                 });
                 document.getElementById('floating-total').innerText = formatearDinero(total);
-                
+                // Recordar lo pintado para animar solo cambios futuros
+                _fcClavesPrev = new Set(carrito.map(claveItem));
+                _fcCantPrev = {};
+                carrito.forEach(it => { _fcCantPrev[claveItem(it)] = parseInt(it.cantidad, 10) || 0; });
+
                 // If panel was open, ensure it's visible (in case a render caused it to be hidden)
+                // OJO: el panel es columna flex (display:flex); ponerlo en
+                // 'block' rompía el alto máximo y el pie quedaba fuera
                 const panelEl = document.getElementById('floating-cart-panel');
                 if (panelEl && panelEl.classList.contains('open')) {
-                    panelEl.style.display = 'block';
+                    panelEl.style.display = 'flex';
                     panelEl.setAttribute('aria-hidden','false');
                 }
             } catch (e) {
@@ -1878,87 +2015,10 @@
             }
         }
 
-        function updateItemCantidad(id, varianteEnc, cambio) {
-            const variante = decodeURIComponent(varianteEnc);
-            const idx = carrito.findIndex(it => it.id === id && it.variante === variante);
-            if (idx === -1) return;
-            let nueva = Number(carrito[idx].cantidad) + Number(cambio);
-            
-            // Si la cantidad llega a 0 o menos, eliminar el producto del carrito
-            if (nueva <= 0) {
-                carrito.splice(idx, 1);
-                localStorage.setItem('vp_carrito', JSON.stringify(carrito));
-                actualizarBadgeCarrito();
-                
-                // Si el carrito quedó vacío, recargar la página para reiniciar todo
-                if (carrito.length === 0) {
-                    mostrarToast('Producto eliminado');
-                    setTimeout(() => {
-                        location.reload();
-                    }, 500);
-                    return;
-                }
-                
-                // Forzar re-render del carrito flotante
-                renderFloatingCart();
-                
-                // Actualizar la vista del carrito en grid si está abierta
-                const gridEl = document.getElementById('seccion-grid');
-                if (gridEl && gridEl.style.display === 'block') {
-                    const contenedor = document.getElementById('grid-productos');
-                    if (contenedor && contenedor.querySelector('.carrito-header-sticky')) {
-                        abrirCarrito(); // Re-renderizar la vista completa del carrito
-                    }
-                }
-                
-                // Actualizar el botón del modal si está abierto con este producto
-                if (productoActual && productoActual.id === id) {
-                    actualizarBotonModal();
-                }
-                
-                mostrarToast('Producto eliminado');
-            } else {
-                carrito[idx].cantidad = nueva;
-                localStorage.setItem('vp_carrito', JSON.stringify(carrito));
-                actualizarBadgeCarrito();
-                renderFloatingCart();
-                
-                // Actualizar la vista del carrito en grid si está abierta
-                const gridEl = document.getElementById('seccion-grid');
-                if (gridEl && gridEl.style.display === 'block') {
-                    const contenedor = document.getElementById('grid-productos');
-                    if (contenedor && contenedor.querySelector('.carrito-header-sticky')) {
-                        abrirCarrito(); // Re-renderizar la vista completa del carrito
-                    }
-                }
-            }
-        }
-
-        function removeItem(id, varianteEnc) {
-            const variante = decodeURIComponent(varianteEnc);
-            carrito = carrito.filter(it => !(it.id === id && it.variante === variante));
-            localStorage.setItem('vp_carrito', JSON.stringify(carrito));
-            actualizarBadgeCarrito();
-            
-            // Si el carrito quedó vacío
-            if (carrito.length === 0) {
-                mostrarToast('Producto eliminado');
-                renderFloatingCart();
-                // Cerrar panel flotante y volver al inicio
-                closeFloatingCart();
-                irAlInicio();
-                return;
-            }
-            
-            // Forzar re-render del carrito flotante
-            renderFloatingCart();
-            
-            // Actualizar el botón del modal si está abierto con este producto
-            if (productoActual && productoActual.id === id) {
-                actualizarBotonModal();
-            }
-            
-            // Actualizar la vista del carrito en grid si está abierta
+        // Re-pinta la vista de carrito en grid si está abierta (su barra
+        // «Carrito (n) Total» se actualiza sola vía actualizarBadgeCarrito,
+        // pero las tarjetas se re-renderizan para reflejar cantidades)
+        function refrescarVistaCarrito() {
             const gridEl = document.getElementById('seccion-grid');
             if (gridEl && gridEl.style.display === 'block') {
                 const contenedor = document.getElementById('grid-productos');
@@ -1966,17 +2026,95 @@
                     abrirCarrito(); // Re-renderizar la vista completa del carrito
                 }
             }
-            
-            mostrarToast('Producto eliminado');
+        }
+
+        function updateItemCantidad(id, varianteEnc, cambio) {
+            const variante = decodeURIComponent(varianteEnc);
+            const idx = carrito.findIndex(it => it.id === id && it.variante === variante);
+            if (idx === -1) return;
+            let nueva = Number(carrito[idx].cantidad) + Number(cambio);
+
+            // Si la cantidad llega a 0 o menos, eliminar el producto del
+            // carrito: primero sale su línea con animación y al terminar
+            // se aplica el cambio (sin animación si no se ve en pantalla)
+            if (nueva <= 0) {
+                animarSalidaItem(id, variante, () => {
+                    const idx2 = carrito.findIndex(it => it.id === id && it.variante === variante);
+                    if (idx2 !== -1) carrito.splice(idx2, 1);
+                    localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+                    actualizarBadgeCarrito();
+
+                    // Si el carrito quedó vacío, recargar la página para reiniciar todo
+                    if (carrito.length === 0) {
+                        mostrarToast('Producto eliminado');
+                        setTimeout(() => {
+                            location.reload();
+                        }, 500);
+                        return;
+                    }
+
+                    renderFloatingCart();
+                    refrescarVistaCarrito();
+
+                    // Actualizar el botón del modal si está abierto con este producto
+                    if (productoActual && productoActual.id === id) {
+                        actualizarBotonModal();
+                    }
+
+                    mostrarToast('Producto eliminado');
+                });
+            } else {
+                carrito[idx].cantidad = nueva;
+                localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+                actualizarBadgeCarrito();
+                renderFloatingCart();
+                refrescarVistaCarrito();
+            }
+        }
+
+        function removeItem(id, varianteEnc) {
+            const variante = decodeURIComponent(varianteEnc);
+            // Salida animada de la línea y, al terminar, el cambio real
+            animarSalidaItem(id, variante, () => {
+                carrito = carrito.filter(it => !(it.id === id && it.variante === variante));
+                localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+                actualizarBadgeCarrito();
+
+                // Si el carrito quedó vacío
+                if (carrito.length === 0) {
+                    mostrarToast('Producto eliminado');
+                    renderFloatingCart();
+                    // Cerrar panel flotante y volver al inicio
+                    closeFloatingCart();
+                    irAlInicio();
+                    return;
+                }
+
+                renderFloatingCart();
+
+                // Actualizar el botón del modal si está abierto con este producto
+                if (productoActual && productoActual.id === id) {
+                    actualizarBotonModal();
+                }
+
+                refrescarVistaCarrito();
+
+                mostrarToast('Producto eliminado');
+            });
         }
 
         function openFloatingCart() {
             const panel = document.getElementById('floating-cart-panel');
             if (!panel) return;
-            renderFloatingCart();
-            panel.style.display = 'block';
+            // El panel es columna flex: con display:flex conserva su alto
+            // máximo, la lista scrollea por dentro y el pie (total + botón
+            // de pedido) queda fijo y siempre visible. Se pinta DESPUÉS de
+            // abrir para que las líneas nuevas entren con su animación.
+            panel.style.display = 'flex';
+            void panel.offsetWidth; // aplica el estado inicial antes de animar
             panel.classList.add('open');
             panel.setAttribute('aria-hidden','false');
+            renderFloatingCart();
             // focus en el input nombre si existe
             setTimeout(() => {
                 const nombre = document.getElementById('fc-name');
@@ -1993,7 +2131,7 @@
             if (!panel) return;
             
             // Si está visible, cerrarlo
-            if (panel.style.display === 'block' || panel.classList.contains('open')) {
+            if (panel.style.display === 'flex' || panel.classList.contains('open')) {
                 closeFloatingCart();
             } else {
                 // Si está oculto, abrirlo

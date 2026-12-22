@@ -206,8 +206,8 @@ nav{position:fixed;top:34px;left:0;width:100%;z-index:2200;background:rgba(250,2
 .recom-arrow{position:absolute;top:38%;z-index:5;width:38px;height:38px;background:var(--gold);color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:1rem}
 .recom-arrow-left{left:0}.recom-arrow-right{right:0}
 
-/* ---------- Carrito (vista + flotante, ahora abajo a la IZQUIERDA) ---------- */
-.carrito-header-sticky{position:sticky;top:110px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#DCE4FF;border:2px solid #161513;padding:14px 18px;margin-bottom:8px}
+/* ---------- Carrito (vista + panel flotante abajo a la DERECHA) ---------- */
+.carrito-header-sticky{position:sticky;top:124px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#DCE4FF;border:2px solid #161513;padding:14px 18px;margin-bottom:8px}
 .carrito-titulo{font-family:var(--fd);font-size:1.2rem;letter-spacing:.2em;text-transform:uppercase}
 .btn-comprar-carrito{background:#1faa55;color:#fff;border:none;padding:11px 20px;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .carrito-card-info{height:auto!important}
@@ -221,13 +221,13 @@ nav{position:fixed;top:34px;left:0;width:100%;z-index:2200;background:rgba(250,2
 .whatsapp-badge{position:absolute;top:-9px;right:-9px;min-width:21px;height:21px;padding:0 6px;background:var(--gold);color:#fff;font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
 .whatsapp-badge.pulse{animation:badgePulse .9s ease}
 @keyframes badgePulse{50%{transform:scale(1.35)}}
-.floating-cart-panel{position:fixed;left:18px;bottom:88px;z-index:4050;width:min(370px,calc(100vw - 32px));max-height:calc(100vh - 180px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:2px solid #161513;box-shadow:var(--sh);opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s}
-.floating-cart-panel.open{opacity:1;transform:translateY(0);pointer-events:auto}
-.floating-cart-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:2px solid var(--gold);font-family:var(--fd);letter-spacing:.16em;text-transform:uppercase;font-size:.95rem}
+.floating-cart-panel{position:fixed;right:18px;bottom:88px;z-index:4050;width:min(370px,calc(100vw - 32px));max-height:calc(100vh - 196px);max-height:calc(100dvh - 196px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:2px solid #161513;box-shadow:var(--sh);opacity:0;transform:translate(14px,10px);pointer-events:none;transition:.3s}
+.floating-cart-panel.open{opacity:1;transform:translate(0,0);pointer-events:auto}
+.floating-cart-header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:2px solid var(--gold);font-family:var(--fd);letter-spacing:.16em;text-transform:uppercase;font-size:.95rem}
 .cerrar-flotante{background:none;border:none;color:var(--ink2);font-size:1.05rem}
 .cerrar-flotante:hover{color:var(--gold2)}
-.floating-cart-subtitle{padding:9px 16px;font-size:.82rem;color:var(--ink2);border-bottom:1px solid var(--line)}
-.floating-cart-list{overflow-y:auto;padding:6px 12px;min-height:52px}
+.floating-cart-subtitle{flex:none;padding:9px 16px;font-size:.82rem;color:var(--ink2);border-bottom:1px solid var(--line)}
+.floating-cart-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px;scrollbar-width:thin;scrollbar-color:#161513 #EFEDE4}
 .floating-cart-item{display:flex;gap:11px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--line)}
 .floating-cart-item>img{width:52px;height:52px;object-fit:cover;flex-shrink:0}
 .fci-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -239,7 +239,7 @@ nav{position:fixed;top:34px;left:0;width:100%;z-index:2200;background:rgba(250,2
 .fci-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
 .fci-price{font-weight:700;color:var(--gold2);white-space:nowrap}
 .btn-eliminar{width:30px;height:30px;background:rgba(224,82,77,.1);border:1px solid rgba(224,82,77,.4);color:#e88;display:inline-flex;align-items:center;justify-content:center;font-size:.92rem}
-.floating-cart-footer{padding:15px 16px;border-top:1px solid var(--line);background:#E9EEFF}
+.floating-cart-footer{flex:none;padding:15px 16px;border-top:1px solid var(--line);background:#E9EEFF}
 .floating-total{text-align:center;font-size:1.12rem;font-weight:700;letter-spacing:.05em;margin-bottom:12px}
 .floating-total span{color:var(--gold2)}
 .floating-actions{display:flex;gap:8px}
@@ -298,7 +298,7 @@ footer{margin-top:44px;padding:46px 20px 54px;text-align:center;border-top:1px s
   .landing-container .grid-productos{padding:12px 0}
   .landing-container{padding:6px 14px 0}
   .formulario-pedido,.seccion-recomendados{padding-left:16px;padding-right:16px}
-  .carrito-header-sticky{top:104px}
+  .carrito-header-sticky{top:118px}
 }
 @media(max-width:420px){
   .landing-titulo{font-size:3.6rem}
@@ -464,7 +464,7 @@ button .ic,a .ic{vertical-align:middle}
   .btn-carrito-flotante{right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));width:50px;height:50px}
   .btn-carrito-flotante .ic{width:23px;height:23px}
   .btn-floating-top{right:12px;bottom:74px;width:42px;height:42px}
-  .floating-cart-panel{bottom:74px}
+  .floating-cart-panel{bottom:74px;max-height:calc(100vh - 182px);max-height:calc(100dvh - 182px)}
 }
 @media(max-width:480px){
   .footer-compra-sticky{flex-wrap:wrap}
@@ -828,5 +828,66 @@ body.paso-hero .btn-carrito-flotante{
   .landing-card:nth-child(2),
   .landing-card:nth-child(n+3){height:154px}
 }
+
+/* ============================================================
+   CARRITO: PANEL A LA DERECHA, MICRO-ANIMACIONES Y CADENITAS
+   (corrección 22-dic-2026)
+   1) El panel «Tu Pedido» abre junto al botón del carrito
+      (abajo a la DERECHA) y es columna flex de alto acotado:
+      encabezado fijo, lista con scroll interno SIEMPRE visible
+      y pie fijo con el total y el botón de pedido a la vista.
+   2) Micro-animaciones sobrias: «pop» de badges y de cantidades,
+      entrada suave de líneas nuevas, salida suave al quitar y
+      presión visible en los botones +/− y basurero. Todas las
+      animaciones terminan en el estado final VISIBLE y el bloque
+      global de prefers-reduced-motion las apaga por completo.
+   3) La barra «Carrito (n) Total» de la vista de carrito cuelga
+      de la navegación con dos cadenitas y placas de metal cuando
+      queda pegada arriba (.is-stuck), con balanceo muy sutil.
+   ============================================================ */
+
+/* ---------- Scrollbar del panel: siempre visible y con estilo ---------- */
+.floating-cart-list::-webkit-scrollbar{width:10px}
+.floating-cart-list::-webkit-scrollbar-track{background:#EFEDE4;border-left:1px solid var(--line)}
+.floating-cart-list::-webkit-scrollbar-thumb{background:#161513;border:2px solid #EFEDE4;border-radius:99px}
+.floating-cart-list::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+
+/* ---------- Pop de badges (barra superior y botón flotante) ---------- */
+@keyframes badgePop{0%{transform:scale(1)}40%{transform:scale(1.38)}100%{transform:scale(1)}}
+.badge-pop{animation:badgePop .38s var(--ease-out)}
+
+/* ---------- Entrada suave de líneas nuevas en el panel ---------- */
+@keyframes fciIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.floating-cart-item.fci-enter{animation:fciIn .34s var(--ease-out)}
+
+/* ---------- Mini pop del número al cambiar la cantidad ---------- */
+@keyframes qtyPop{0%{transform:scale(1)}40%{transform:scale(1.32)}100%{transform:scale(1)}}
+.qty-pop{display:inline-block;animation:qtyPop .32s var(--ease-out)}
+
+/* ---------- Presión táctil visible en +/− y basurero ---------- */
+.btn-cant:active{transform:scale(.85)}
+.btn-eliminar{transition:transform .12s ease,background-color .12s ease}
+.btn-eliminar:active{transform:scale(.85)}
+
+/* ---------- Salida suave al quitar una línea (panel y vista) ---------- */
+.floating-cart-item.item-saliendo,
+.tarjeta-producto.item-saliendo{overflow:hidden;transition:height .3s ease,opacity .3s ease,transform .3s ease,padding-top .3s ease,padding-bottom .3s ease,margin-top .3s ease,margin-bottom .3s ease,border-width .3s ease}
+.floating-cart-item.item-saliendo-go,
+.tarjeta-producto.item-saliendo-go{height:0!important;opacity:0;transform:translateX(28px);padding-top:0!important;padding-bottom:0!important;margin-top:0;margin-bottom:0;border-top-width:0;border-bottom-width:0}
+
+/* ---------- Cadenitas y placas: la barra cuelga de la navegación ---------- */
+.carrito-header-sticky{transform-origin:50% -28px}
+.cadena{position:absolute;bottom:calc(100% - 3px);width:15px;height:32px;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateY(5px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.cadena svg{filter:drop-shadow(2px 2px 0 rgba(22,21,19,.35))}
+.cadena-izq{left:34px}
+.cadena-der{right:34px}
+.placa-metal{position:absolute;top:-7px;width:28px;height:13px;background:linear-gradient(180deg,#E8E5DB 0%,#CFCBC0 45%,#A9A599 55%,#D8D5CC 100%);border:2px solid #161513;border-radius:4px;box-shadow:2px 2px 0 rgba(22,21,19,.35);opacity:0;transform:translateY(5px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.placa-metal::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-3px 0 0 -3px;border-radius:50%;background:#161513}
+.placa-izq{left:27px}
+.placa-der{right:27px}
+.carrito-header-sticky.is-stuck .cadena,
+.carrito-header-sticky.is-stuck .placa-metal{opacity:1;transform:translateY(0)}
+@keyframes balanceoBarra{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}
+.carrito-header-sticky.is-stuck{animation:balanceoBarra 4.8s ease-in-out infinite alternate}
 
     
