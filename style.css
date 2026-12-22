@@ -314,14 +314,6 @@ footer{margin-top:44px;padding:46px 20px 54px;text-align:center;border-top:1px s
 }
 @supports(padding:env(safe-area-inset-bottom)){body{padding-bottom:env(safe-area-inset-bottom)}}
 
-/* ---------- v4: hot bar ---------- */
-.hotbar{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}
-.hotbar::-webkit-scrollbar{display:none}
-.hotbar-chip{flex-shrink:0;padding:11px 20px;background:#fff;border:2px solid #161513;font-size:.78rem;font-weight:700;letter-spacing:.16em;color:var(--ink);box-shadow:3px 3px 0 #161513;transition:.2s}
-.hotbar-chip:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #161513}
-.hotbar-chip.activo{background:var(--gold)}
-
-
 /* ============================================================
    WAKA VAPES — ajustes sobre el tema Mr. Humo en azul eléctrico
    Azul de referencia: #1112FA (azul rey neón, medido)
@@ -331,7 +323,6 @@ footer{margin-top:44px;padding:46px 20px 54px;text-align:center;border-top:1px s
 .ticker-control{ color:#fff; }
 .ticker-phone{ color:#fff; }
 .btn-hero-primary{ color:#fff; }
-.hotbar-chip.activo{ color:#fff; }
 .chip-variante.activo{ color:#fff; }
 .toggle-pago input:checked+label{ color:#fff; }
 .cerrar-modal{ color:#fff; }
@@ -481,19 +472,12 @@ button .ic,a .ic{vertical-align:middle}
 }
 
 /* ============================================================
-   FLOTANTES SOLO TRAS EL HERO + HOTBAR MOVIL COMPACTA
+   FLOTANTES SOLO TRAS EL HERO
    ============================================================ */
 /* WhatsApp (abajo-izquierda) y carrito (abajo-derecha) siempre
    visibles y alcanzables desde el primer pantallazo, tambien
    en celular: son la via de contacto y de pedido de la tienda */
 .btn-whatsapp,.btn-carrito-flotante{transition:opacity .3s ease,transform .3s ease,background .25s,box-shadow .25s,visibility 0s}
-
-/* Hotbar movil: chips compactas para que INICIO, VAPE, WAX y TODO
-   quepan completas sin deslizar la barra ni cortar la ultima chip */
-@media(max-width:640px){
-  .hotbar{gap:6px;padding:6px 2px 12px;overflow-x:hidden;flex-wrap:nowrap}
-  .hotbar-chip{padding:9px 12px;font-size:.68rem;letter-spacing:.1em;box-shadow:2px 2px 0 #161513}
-}
 
 /* ============================================================
    IMAGEN DE PRODUCTO GRANDE Y COMPLETA (pedido del proveedor)
@@ -582,7 +566,7 @@ h1,h2,h3{line-height:1.08}
 
 /* ---------- Foco visible global (el borde grueso se traga el default) ---------- */
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.btn-hero-primary:focus-visible,.promo-btn:focus-visible,.boton-pedir:focus-visible,.btn-alert:focus-visible,.cerrar-modal:focus-visible,.chip-variante.activo:focus-visible,.hotbar-chip.activo:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #161513}
+.btn-hero-primary:focus-visible,.promo-btn:focus-visible,.boton-pedir:focus-visible,.btn-alert:focus-visible,.cerrar-modal:focus-visible,.chip-variante.activo:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #161513}
 
 /* ---------- Botones: radio r-2, sombra por niveles, presión exacta ---------- */
 .btn-hero-primary,.promo-btn{border-radius:var(--r-2);transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease}
@@ -604,10 +588,6 @@ h1,h2,h3{line-height:1.08}
 .controles-scroll button{border-radius:var(--r-1)}
 
 /* ---------- Chips e insignias: táctiles, con estado "presionado" ---------- */
-.hotbar-chip{border-radius:var(--r-2);transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease,color .12s ease}
-.hotbar-chip:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #161513}
-.hotbar-chip:active{transform:translate(3px,3px);box-shadow:0 0 0 #161513}
-.hotbar-chip.activo{box-shadow:2px 2px 0 #161513}
 .chip-variante{border:2px solid #161513;border-radius:var(--r-1);box-shadow:var(--sh-xs);transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease,color .12s ease}
 .chip-variante:hover{border-color:#161513;transform:translate(-1px,-1px);box-shadow:3px 3px 0 #161513}
 .chip-variante.activo{transform:translate(1px,1px);box-shadow:1px 1px 0 #161513}
@@ -804,12 +784,13 @@ body.paso-hero .btn-carrito-flotante{
 }
 
 /* ============================================================
-   APERTURA EN CELULAR: PRIMERO ELEGIR SECCIÓN, DESPUÉS LA MARCA
-   - La hotbar sube al frente como dos botones grandes y obvios
-     (VAPE y WAX, con flecha de avance) y una fila secundaria
-     pequeña (Inicio / Todo). Nada de párrafos arriba.
-   - El hero baja a una franja compacta: titular corto + logo
-     chico a un lado, sin eyebrow ni botones redundantes.
+   APERTURA EN CELULAR: LA MARCA DE PRIMERAS
+   - Sin fila de botones sobre el logo: la entrada a cada
+     sección queda en las tarjetas de categoría (VAPES / WAX),
+     el inicio en el botón de casa de la barra superior y la
+     vista Todo en el link «Todo» de esa misma barra.
+   - El hero abre la página tal cual: titular grande + logo
+     en su marco azul a un lado, sin eyebrow ni botones.
    - Las tarjetas de VAPES y WAX van lado a lado, compactas, y
      la barra de confianza queda debajo de todo eso.
    En escritorio nada de esto aplica: el orden original manda.
@@ -817,31 +798,17 @@ body.paso-hero .btn-carrito-flotante{
 @media(max-width:820px){
   .landing-container{display:flex;flex-direction:column;padding-top:4px}
 
-  /* Dos botones que se entienden sin leer nada más */
-  .hotbar{order:1;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:2px 2px 12px;overflow:visible}
-  .hotbar-chip{width:100%;min-width:0;display:flex;align-items:center;justify-content:center}
-  .hotbar-chip:nth-child(1){order:3}
-  .hotbar-chip:nth-child(2){order:1}
-  .hotbar-chip:nth-child(3){order:2}
-  .hotbar-chip:nth-child(4){order:4}
-  .hotbar-chip:nth-child(2),
-  .hotbar-chip:nth-child(3){min-height:66px;padding:10px 14px;justify-content:space-between;font-family:var(--fd);font-size:1.3rem;font-weight:400;letter-spacing:.12em;box-shadow:var(--sh-sm)}
-  .hotbar-chip:nth-child(2){background:var(--blue);color:#fff}
-  .hotbar-chip:nth-child(2)::after,
-  .hotbar-chip:nth-child(3)::after{content:'\2192';font-family:var(--fb);font-size:1.3rem;font-weight:700;line-height:1}
-  .hotbar-chip:nth-child(1),
-  .hotbar-chip:nth-child(4){min-height:38px;padding:8px 10px;font-size:.68rem}
-
-  /* Marca compacta, debajo de los botones de sección */
-  .landing-header{order:2;width:100%;grid-template-columns:minmax(0,1fr) 108px;gap:16px;align-items:center;padding:18px 0 20px;margin-top:2px;border-top:2px solid #161513}
+  /* Marca de primeras: titular grande y logo en su marco,
+     igual que en escritorio, sin nada encima */
+  .landing-header{order:1;width:100%;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:center;padding:22px 0 26px}
   .hero-eyebrow,.hero-actions{display:none}
-  .landing-titulo{font-size:clamp(2.45rem,12.5vw,3.5rem)}
-  .landing-slogan{margin-top:8px;font-size:.58rem;letter-spacing:.2em;line-height:1.5}
-  .hero-logo-frame{width:108px;max-width:108px;justify-self:end;box-shadow:6px 6px 0 var(--blue)}
+  .landing-titulo{font-size:clamp(3.1rem,15.5vw,4.4rem)}
+  .landing-slogan{margin-top:10px;font-size:.66rem;letter-spacing:.28em;line-height:1.5}
+  .hero-logo-frame{width:100%;max-width:300px;justify-self:end;box-shadow:8px 8px 0 var(--blue)}
 
   /* Secciones lado a lado, sin el encabezado que ocupaba renglón */
   .section-head{display:none}
-  .landing-grid{order:3;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+  .landing-grid{order:2;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
   .landing-card,
   .landing-card:nth-child(1),
   .landing-card:nth-child(2),
@@ -851,13 +818,11 @@ body.paso-hero .btn-carrito-flotante{
   .landing-card-arrow{width:34px;height:34px;font-size:1rem}
 
   /* Confianza hasta abajo de la apertura, en 2×2 compacto */
-  .trust-bar{order:4;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 0}
+  .trust-bar{order:3;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 0}
   .trust-bar__item{min-width:0;padding:8px 9px;font-size:.57rem;letter-spacing:.07em;gap:6px}
   .trust-bar__item .ic{width:15px;height:15px}
 }
 @media(max-width:420px){
-  .hotbar-chip:nth-child(2),
-  .hotbar-chip:nth-child(3){min-height:62px;font-size:1.18rem}
   .landing-card,
   .landing-card:nth-child(1),
   .landing-card:nth-child(2),

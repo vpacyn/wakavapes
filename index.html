@@ -146,14 +146,6 @@
                 </div>
             </div>
 
-            <!-- Barra rápida de acceso (hotbar) -->
-            <div class="hotbar" aria-label="Acceso rápido a catálogos">
-                <button class="hotbar-chip activo" onclick="irAlInicio()">Inicio</button>
-                <button class="hotbar-chip" onclick="mostrarCatalogoCompleto()">Vape</button>
-                <button class="hotbar-chip" onclick="mostrarCatalogoWax()">Wax</button>
-                <button class="hotbar-chip" onclick="cargarTodo()">Todo</button>
-            </div>
-
             <!-- Barra de confianza B2B: refuerza los factores clave de decisión de un mayorista -->
             <div class="trust-bar" role="list" aria-label="Ventajas de comprar al mayoreo">
                 <span class="trust-bar__item" role="listitem"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-package"></use></svg> Precios de mayoreo</span>
@@ -765,8 +757,8 @@
         function irArriba() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
         
         // Flotantes (WhatsApp y carrito): visibles solo cuando el hero
-        // ya salio de pantalla, para que nunca tapen titulos de seccion,
-        // la hotbar ni la trust-bar. En vistas sin hero (catalogos, donde
+        // ya salio de pantalla, para que nunca tapen titulos de seccion
+        // ni la trust-bar. En vistas sin hero (catalogos, donde
         // la portada esta oculta) quedan visibles desde el inicio.
         let _cachedHero = null;
         function evaluarFlotantes() {
@@ -1383,7 +1375,7 @@
         }
 
         
-        // Vista TODO: vapes + wax juntos (botón TODO de la hotbar)
+        // Vista TODO: vapes + wax juntos (link «Todo» de la barra superior)
         function cargarTodo() {
             document.getElementById('seccion-categorias').style.display = 'none';
             document.getElementById('seccion-grid').style.display = 'block';
@@ -2456,16 +2448,6 @@
         })();
 
         window.onload = function() { cargarCarritoDelStorage(); iniciarTicker(); renderizarMenuInicio(); actualizarBadgeCarrito(); };
-    </script>
-
-    <script>
-        // Estado visual de la hotbar (solo UI de esta sesión)
-        document.querySelectorAll('.hotbar-chip').forEach(function(chip){
-            chip.addEventListener('click', function(){
-                document.querySelectorAll('.hotbar-chip').forEach(function(c){ c.classList.remove('activo'); });
-                chip.classList.add('activo');
-            });
-        });
     </script>
 
 </body>
