@@ -1,6 +1,6 @@
 
 /* ============================================================
-   MR. HUMO — DISEÑO v4 (misma estructura v3, tema nuevo)
+   WAKA VAPES — DISEÑO v4 (misma estructura v3, tema nuevo)
    Tema "sticker" inspirado en el logo: fondo claro, contornos
    negros gruesos, amarillo estrella como color principal,
    rojo y azul del logo solo en acentos chicos.
@@ -315,7 +315,7 @@ footer{margin-top:44px;padding:46px 20px 54px;text-align:center;border-top:1px s
 @supports(padding:env(safe-area-inset-bottom)){body{padding-bottom:env(safe-area-inset-bottom)}}
 
 /* ============================================================
-   WAKA VAPES — ajustes sobre el tema Mr. Humo en azul eléctrico
+   WAKA VAPES — ajustes sobre el tema en azul eléctrico
    Azul de referencia: #1112FA (azul rey neón, medido)
    ============================================================ */
 :root{ --blue:#1112FA; --blue-dark:#0C0DC0; --blue-pale:#E9EEFF; }
