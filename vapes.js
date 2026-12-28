@@ -51,7 +51,7 @@ let listaProductos = [
         { nombre: "Cool Mint", disponible: true }
     ]},
 
-    { id: 5, categoria: 'vapes', activo: true, orden: 4, agotado: false, nombre: "Waka Blast 50k", modelo: "50000 Puffs", precio: 250, img: "img/vapes/waka_blast_50k.webp", sabores: [
+    { id: 5, categoria: 'vapes', activo: true, orden: 4, agotado: true, nombre: "Waka Blast 50k", modelo: "50000 Puffs", precio: 250, img: "img/vapes/waka_blast_50k.webp", sabores: [
         { nombre: "Strawberry Kiwi", disponible: true },
         { nombre: "Mango Peach Watermelon", disponible: true },
         { nombre: "Blueberry Raspberry", disponible: true },
@@ -230,7 +230,7 @@ let listaProductos = [
         { nombre: "Juicy Peach Ice", disponible: true }
     ]},
 
-    { id: 16, categoria: 'vapes', activo: true, orden: 15, agotado: false, nombre: "Geek Bar Somax", modelo: "80000 Puffs", precio: 250, img: "img/vapes/geek_somax_80k.webp", sabores: [
+    { id: 16, categoria: 'vapes', activo: true, orden: 15, agotado: true, nombre: "Geek Bar Somax", modelo: "80000 Puffs", precio: 250, img: "img/vapes/geek_somax_80k.webp", sabores: [
         { nombre: "Miami Mint", disponible: true },
         { nombre: "México Mango", disponible: true },
         { nombre: "Fcuking Fab", disponible: true },
@@ -876,7 +876,7 @@ let listaProductos = [
         { nombre: "Watermelon Bubblegum", disponible: true }
     ]},
 
-    { id: 77, categoria: 'vapes', activo: true, orden: 76, agotado: false, nombre: "Death Row 7000", modelo: "7000 Puffs", precio: 25, img: "img/vapes/death_row_7k.webp", sabores: [
+    { id: 77, categoria: 'vapes', activo: true, orden: 76, agotado: true, nombre: "Death Row 7000", modelo: "7000 Puffs", precio: 25, img: "img/vapes/death_row_7k.webp", sabores: [
         { nombre: "Apple Ice", disponible: true },
         { nombre: "Banana Ice", disponible: true },
         { nombre: "Black Ice", disponible: true },
@@ -978,7 +978,7 @@ let listaProductos = [
         { nombre: "Mango Peach Watermelon", disponible: true }
     ]},
 
-    { id: 85, categoria: 'vapes', activo: true, orden: 84, agotado: false, nombre: "Death Row 5K", modelo: "5000 Puffs", precio: 25, img: "img/vapes/death_row_5k.webp", sabores: [
+    { id: 85, categoria: 'vapes', activo: true, orden: 84, agotado: true, nombre: "Death Row 5K", modelo: "5000 Puffs", precio: 25, img: "img/vapes/death_row_5k.webp", sabores: [
         { nombre: "Blue Razz", disponible: true },
         { nombre: "Mango Grape", disponible: true },
         { nombre: "Cherry Ice", disponible: true },
@@ -1016,7 +1016,7 @@ let listaProductos = [
         { nombre: "Sabores Mixtos", disponible: true }
     ]},
 
-    { id: 87, categoria: 'vapes', activo: true, orden: 86, agotado: false, nombre: "NKD MAX 4.5k", modelo: "4500 Puffs", precio: 13, img: "img/vapes/ndk_max_4.5k.jpeg", sabores: [
+    { id: 87, categoria: 'vapes', activo: true, orden: 86, agotado: true, nombre: "NKD MAX 4.5k", modelo: "4500 Puffs", precio: 13, img: "img/vapes/ndk_max_4.5k.jpeg", sabores: [
         { nombre: "Cherry Lemon", disponible: true },
         { nombre: "Sour Apple", disponible: true },
         { nombre: "Peach Mango", disponible: true },
